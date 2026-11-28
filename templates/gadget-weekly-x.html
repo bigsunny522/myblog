@@ -1,0 +1,174 @@
+<!doctype html>
+<!--
+  週刊ガジェットニュースの X 投稿用画像(縦 1080x1350 / 横 1200x675 を 2 倍で書き出す)
+  毎週変えるのは下の <script id="issue"> の中身だけ。items は 8 件まで。最初の 1 件(目玉)が強調表示になる
+  レイアウトは URL のハッシュで切り替える: #v = 縦(既定)、#h = 横
+
+  書き出し(リポジトリのルートで。号の HTML は scratchpad などにコピーしてから書き換える):
+    CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    PROF="$(mktemp -d)"
+    "$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1080,1350 --virtual-time-budget=5000 --user-data-dir="$PROF" \
+      --screenshot="/tmp/x-v.png" "file:///絶対パス/x.html#v"
+    "$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1200,675 --virtual-time-budget=5000 --user-data-dir="$PROF" \
+      --screenshot="/tmp/x-h.png" "file:///絶対パス/x.html#h"
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>週刊ガジェットニュース X 画像</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script id="issue" type="application/json">
+{
+  "no": "#02",
+  "date": "2026.11.21",
+  "period": "11.15 — 11.21",
+  "items": [
+    { "chip": "PHONE", "name": "Xiaomi 18 Pro / Pro Max", "note": "背面ディスプレイ付き", "meta": "209,800円〜・11/27発売" },
+    { "chip": "PHONE", "name": "シャープ AQUOS sense11", "note": "約157g・6年の更新", "meta": "94,600円〜・11/26発売" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --fg: #171717;
+    --ink: #0B1120;
+    --muted: #4A5565;
+    --line: #E5E7EB;
+    --primary: #7BABFF;
+    --primary-strong: #1D4ED8;
+    --primary-line: #D6E4FF;
+    --primary-tint: #EEF4FF;
+    --grid: #7BABFF21;
+    --accent: #F59E0B;
+    --accent-ink: #1E1B0F;
+    --jp: "LINE Seed JP", -apple-system, "Hiragino Sans", sans-serif;
+    --en: Outfit, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow: hidden; }
+  body {
+    font-family: var(--jp);
+    color: var(--fg);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  body.v { width: 1080px; height: 1350px; }
+  body.h { width: 1200px; height: 675px; }
+  .wrap { position: absolute; display: flex; flex-direction: column; }
+  .v .wrap { inset: 56px 56px 48px; }
+  .h .wrap { inset: 36px 44px 36px; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-end; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .ribbon {
+    display: inline-block; transform: skew(-14deg);
+    background: var(--primary); color: var(--ink);
+    font-family: var(--en); font-weight: 700; letter-spacing: .3em;
+    padding: 8px 16px 8px 22px;
+  }
+  .ribbon span { display: inline-block; transform: skew(14deg); }
+  .issue-no {
+    font-family: var(--en); font-weight: 800; letter-spacing: .12em;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 6px 12px; border-radius: 8px;
+  }
+  .v .ribbon, .v .issue-no { font-size: 16px; }
+  .h .ribbon, .h .issue-no { font-size: 13px; }
+  .title { font-weight: 800; letter-spacing: .02em; color: var(--ink); line-height: 1.05; }
+  .v .title { margin-top: 26px; font-size: 76px; }
+  .h .title { margin-top: 14px; font-size: 52px; }
+  .h .title br { display: none; }
+  .title .grad {
+    background: linear-gradient(90deg, #7BABFF, #C27AFF);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .dates { text-align: right; }
+  .issue-date { font-family: var(--en); font-weight: 800; letter-spacing: .02em; color: var(--primary-strong); line-height: 1; }
+  .period { font-family: var(--en); font-weight: 600; letter-spacing: .14em; color: var(--muted); margin-top: 10px; }
+  .v .issue-date { font-size: 48px; }
+  .v .period { font-size: 18px; }
+  .h .issue-date { font-size: 40px; }
+  .h .period { font-size: 15px; }
+  .v .dates { padding-bottom: 6px; }
+  .h .dates { align-self: flex-start; padding-top: 30px; }
+
+  .cards { flex: 1; display: grid; }
+  .v .cards { margin-top: 32px; grid-template-columns: 1fr; gap: 12px; }
+  .h .cards { margin-top: 22px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column; grid-template-rows: repeat(4, 1fr); gap: 10px 14px; }
+  .card {
+    min-width: 0; overflow: hidden;
+    display: flex; align-items: center;
+    background: #fff; border: 2px solid var(--primary-line); border-radius: 10px;
+    box-shadow: 0 3px 0 var(--primary-line);
+  }
+  .card.hl { background: var(--primary-tint); border-color: var(--primary); }
+  .v .card { gap: 22px; padding: 0 24px; }
+  .h .card { gap: 14px; padding: 0 18px; }
+  .chip {
+    flex: none; text-align: center;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+    background: var(--ink); color: #fff;
+    font-family: var(--en); font-weight: 700; letter-spacing: .16em;
+  }
+  .v .chip { width: 128px; font-size: 13px; padding: 9px 0; }
+  .h .chip { width: 96px; font-size: 10px; padding: 7px 0; }
+  .body { flex: 1; min-width: 0; }
+  .name { overflow: hidden; font-weight: 800; color: var(--ink); white-space: nowrap; line-height: 1.15; }
+  .sub { overflow: hidden; font-weight: 700; color: var(--muted); white-space: nowrap; margin-top: 4px; }
+  .sub b { color: var(--primary-strong); font-weight: 800; margin-left: .9em; }
+  .v .name { font-size: 34px; }
+  .v .sub { font-size: 21px; }
+  .h .name { font-size: 25px; }
+  .h .sub { font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="head">
+          <div class="ribbon"><span>WEEKLY GADGET NEWS</span></div>
+          <div class="issue-no" id="no"></div>
+        </div>
+        <h1 class="title">週刊ガジェット<br><span class="grad">ニュース</span></h1>
+      </div>
+      <div class="dates">
+        <div class="issue-date" id="date"></div>
+        <div class="period" id="period"></div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+<script>
+  const d = JSON.parse(document.getElementById('issue').textContent);
+  document.body.className = location.hash === '#h' ? 'h' : 'v';
+  document.getElementById('no').textContent = d.no;
+  document.getElementById('date').textContent = d.date;
+  document.getElementById('period').textContent = d.period;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('cards').innerHTML = d.items.slice(0, 8).map((it, i) => `
+    <div class="card${i === 0 ? ' hl' : ''}">
+      <div class="chip">${esc(it.chip)}</div>
+      <div class="body">
+        <div class="name">${esc(it.name)}</div>
+        <div class="sub">${esc(it.note)}${it.meta ? `<b>${esc(it.meta)}</b>` : ''}</div>
+      </div>
+    </div>`).join('');
+  // はみ出す名前・説明は文字を小さくして収める
+  document.fonts.ready.then(() => {
+    document.querySelectorAll('.name, .sub').forEach(el => {
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth && size > 10) el.style.fontSize = (size -= 1) + 'px';
+    });
+  });
+</script>
+</body>
+</html>
