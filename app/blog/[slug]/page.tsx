@@ -15,6 +15,7 @@ import { BudouxText } from '@/components/ui/BudouxText';
 import { ViewCounter } from '@/components/ViewCounter';
 import { ShareMenu } from '@/components/ShareMenu';
 import { getBaseUrl } from '@/lib/utils';
+import { AUTHOR_NAME, LOGO_PATH, SAME_AS, SITE_NAME } from '@/lib/site';
 import { ScrollProgressBar } from '@/components/ScrollProgressBar';
 import ExportedImage from 'next-image-export-optimizer';
 import fs from 'fs';
@@ -83,6 +84,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         },
       ],
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
     },
     twitter: {
       card: 'summary_large_image',
@@ -147,16 +149,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.excerpt,
     image: ogImage,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     author: {
       '@type': 'Person',
-      name: 'ざいざっく',
-      url: baseUrl,
+      name: AUTHOR_NAME,
+      url: `${baseUrl}/about`,
+      sameAs: SAME_AS,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'ざっくらぼ',
-      logo: { '@type': 'ImageObject', url: `${baseUrl}/images/main/logo.svg` },
+      name: SITE_NAME,
+      url: baseUrl,
+      logo: { '@type': 'ImageObject', url: `${baseUrl}${LOGO_PATH}`, width: 1667, height: 1667 },
     },
     url: `${baseUrl}/blog/${slug}`,
     keywords: post.tags?.join(', '),
@@ -188,8 +192,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         },
         author: {
           '@type': 'Person',
-          name: 'ざいざっく',
-          url: baseUrl,
+          name: AUTHOR_NAME,
+          url: `${baseUrl}/about`,
         },
         itemReviewed: {
           '@type': 'Product',
