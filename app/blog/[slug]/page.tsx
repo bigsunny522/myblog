@@ -32,6 +32,13 @@ function resolveCover(src?: string): string {
     : FALLBACK_COVER;
 }
 
+// OGP・JSON-LD 用の絶対 URL。外部 URL はそのまま、ローカルは存在確認してから baseUrl を付ける
+function resolveOgImage(src: string | undefined, baseUrl: string): string {
+  const trimmed = src?.trim();
+  if (trimmed && /^https?:\/\//.test(trimmed)) return trimmed;
+  return `${baseUrl}${resolveCover(trimmed)}`;
+}
+
 interface BlogPostPageProps {
   params: {
     slug: string;
@@ -62,7 +69,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const baseUrl = getBaseUrl();
-  const ogImage = `${baseUrl}${post.coverImage?.trim() || '/images/main/skyblue.png'}`;
+  const ogImage = resolveOgImage(post.coverImage, baseUrl);
   const description = post.excerpt || `${post.title} のレビュー・解説記事です。`;
 
   return {
@@ -140,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const readingTime = calcReadingTime(post.content);
 
   const baseUrl = getBaseUrl();
-  const ogImage = `${baseUrl}${post.coverImage?.trim() || '/images/main/skyblue.png'}`;
+  const ogImage = resolveOgImage(post.coverImage, baseUrl);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -282,7 +289,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </span>
               )}
               <div className="flex items-center text-muted-foreground text-sm">
-                <time>{post.date}</time>
+                <time dateTime={post.date}>{post.date}</time>
+                {post.updated && post.updated !== post.date && (
+                  <>
+                    <span className="mx-2">•</span>
+                    <span>更新 <time dateTime={post.updated}>{post.updated}</time></span>
+                  </>
+                )}
                 <span className="mx-2">•</span>
                 <span>{readingTime} 分で読めます</span>
                 <ViewCounter slug={slug} />
