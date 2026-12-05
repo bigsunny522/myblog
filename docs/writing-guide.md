@@ -57,7 +57,8 @@ CLAUDE.md から分離した執筆ナレッジ。記事を書く時だけ参照�
 
 その週のガジェットのニュース(スマートフォン・デスク周り・セールなど)をまとめる週1回の連載(2026-11-14 の第1回から)。第1回は「デスクガジェット週報」の名前で始め、2026-11-21 の第2回から今の名前に統一した。
 
-- ひな形: `templates/gadget-weekly.mdx`(構成と書き方の決まりはファイル冒頭のコメント)。カバー画像は `templates/gadget-weekly-cover.html`
+- ひな形: `templates/gadget-weekly.mdx`(構成と書き方の決まりはファイル冒頭のコメント)。カバー画像は `templates/gadget-weekly-cover.html`、X 投稿用画像(縦 1080x1350・横 1200x675)は `templates/gadget-weekly-x.html`
+- 作り方: `/gadget-weekly` スキル(ネタ選定・裏取り・記事化・画像まで)。公開は `/publish`
 - スラッグ: `gadget-weekly-YYYY-MM-DD`(号の日付)。第1回だけは公開済みの URL を保つため `desk-gadget-weekly-2026-11-14` のまま
 - タイトル: `週刊ガジェットニュース YYYY.MM.DD`。シリーズ名と号の日付だけにして、毎号同じ形にする
 - サブタイトル: `#NN｜<その週の目玉 1 つ> ほか、M月D日〜D日のガジェットのニュース`。目玉は製品名だけにして短くする
