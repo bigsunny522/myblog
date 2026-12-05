@@ -15,6 +15,7 @@ import { BudouxText } from '@/components/ui/BudouxText';
 import { ViewCounter } from '@/components/ViewCounter';
 import { ShareMenu } from '@/components/ShareMenu';
 import { getBaseUrl } from '@/lib/utils';
+import { AUTHOR_NAME, LOGO_PATH, SAME_AS, SITE_NAME } from '@/lib/site';
 import { ScrollProgressBar } from '@/components/ScrollProgressBar';
 import ExportedImage from 'next-image-export-optimizer';
 import fs from 'fs';
@@ -29,6 +30,13 @@ function resolveCover(src?: string): string {
   return fs.existsSync(path.join(process.cwd(), 'public', decodeURIComponent(trimmed)))
     ? trimmed
     : FALLBACK_COVER;
+}
+
+// OGP・JSON-LD 用の絶対 URL。外部 URL はそのまま、ローカルは存在確認してから baseUrl を付ける
+function resolveOgImage(src: string | undefined, baseUrl: string): string {
+  const trimmed = src?.trim();
+  if (trimmed && /^https?:\/\//.test(trimmed)) return trimmed;
+  return `${baseUrl}${resolveCover(trimmed)}`;
 }
 
 interface BlogPostPageProps {
@@ -61,7 +69,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const baseUrl = getBaseUrl();
-  const ogImage = `${baseUrl}${post.coverImage?.trim() || '/images/main/skyblue.png'}`;
+  const ogImage = resolveOgImage(post.coverImage, baseUrl);
   const description = post.excerpt || `${post.title} のレビュー・解説記事です。`;
 
   return {
@@ -83,6 +91,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         },
       ],
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
     },
     twitter: {
       card: 'summary_large_image',
@@ -138,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const readingTime = calcReadingTime(post.content);
 
   const baseUrl = getBaseUrl();
-  const ogImage = `${baseUrl}${post.coverImage?.trim() || '/images/main/skyblue.png'}`;
+  const ogImage = resolveOgImage(post.coverImage, baseUrl);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -147,16 +156,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.excerpt,
     image: ogImage,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     author: {
       '@type': 'Person',
-      name: 'ざいざっく',
-      url: baseUrl,
+      name: AUTHOR_NAME,
+      url: `${baseUrl}/about`,
+      sameAs: SAME_AS,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'ざっくらぼ',
-      logo: { '@type': 'ImageObject', url: `${baseUrl}/images/main/logo.svg` },
+      name: SITE_NAME,
+      url: baseUrl,
+      logo: { '@type': 'ImageObject', url: `${baseUrl}${LOGO_PATH}`, width: 1667, height: 1667 },
     },
     url: `${baseUrl}/blog/${slug}`,
     keywords: post.tags?.join(', '),
@@ -188,8 +199,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         },
         author: {
           '@type': 'Person',
-          name: 'ざいざっく',
-          url: baseUrl,
+          name: AUTHOR_NAME,
+          url: `${baseUrl}/about`,
         },
         itemReviewed: {
           '@type': 'Product',
@@ -278,7 +289,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </span>
               )}
               <div className="flex items-center text-muted-foreground text-sm">
-                <time>{post.date}</time>
+                <time dateTime={post.date}>{post.date}</time>
+                {post.updated && post.updated !== post.date && (
+                  <>
+                    <span className="mx-2">•</span>
+                    <span>更新 <time dateTime={post.updated}>{post.updated}</time></span>
+                  </>
+                )}
                 <span className="mx-2">•</span>
                 <span>{readingTime} 分で読めます</span>
                 <ViewCounter slug={slug} />

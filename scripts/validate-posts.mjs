@@ -94,6 +94,15 @@ function validatePost(fullPath, label, forceDraft, errors, warnings) {
   if (!data.date || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
     report(list, label, `date が YYYY-MM-DD 形式ではありません: "${data.date ?? ''}"`);
   }
+  if (data.updated !== undefined) {
+    const updated = data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : data.updated;
+    const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date;
+    if (typeof updated !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(updated)) {
+      report(list, label, `updated が YYYY-MM-DD 形式ではありません: "${updated ?? ''}"`);
+    } else if (typeof date === 'string' && updated < date) {
+      report(list, label, 'updated が date より前です');
+    }
+  }
   if (!data.category) report(list, label, 'category が未設定です');
   if (!data.coverImage) report(list, label, 'coverImage が未設定です');
 
