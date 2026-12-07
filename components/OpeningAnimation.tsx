@@ -3,7 +3,7 @@ export const OpeningAnimation = () => {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `try { if (sessionStorage.getItem('zl-intro-seen')) { document.documentElement.dataset.introSeen = '1'; } else { sessionStorage.setItem('zl-intro-seen', '1'); setTimeout(function(){ document.documentElement.dataset.introSeen = '1'; }, 1000); } } catch (error) {}`,
+          __html: `try { if (sessionStorage.getItem('zl-intro-seen')) { document.documentElement.dataset.introSeen = '1'; } else { sessionStorage.setItem('zl-intro-seen', '1'); setTimeout(function(){ document.documentElement.dataset.introSeen = '1'; }, 1400); } } catch (error) {}`,
         }}
       />
       <div className="zl-intro" aria-hidden="true">

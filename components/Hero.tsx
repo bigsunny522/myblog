@@ -17,7 +17,6 @@ export function Hero({ latestWeekly }: {
   latestWeekly: { slug: string; title: string; date: string } | null;
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const weeklyDate = latestWeekly?.date.replace(/-/g, '.');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -65,23 +64,20 @@ export function Hero({ latestWeekly }: {
                 </p>
                 
                 <div className="space-y-2">
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="flex flex-wrap items-center gap-lk-sm sm:gap-lk-md">
                         {latestWeekly && (
-                            <Link href={`/blog/${latestWeekly.slug}`} className="min-h-11 rounded-[10px] bg-primary text-primary-foreground p-3 hover:bg-primary/90 transition-colors">
-                                <span className="block text-xs">最新号</span>
-                                <span className="block text-sm font-bold">{latestWeekly.title}</span>
-                                {weeklyDate && !latestWeekly.title.includes(weeklyDate) && (
-                                    <time className="block text-xs" dateTime={latestWeekly.date}>{weeklyDate}</time>
-                                )}
+                            <Link href={`/blog/${latestWeekly.slug}`} aria-label={`最新号を読む: ${latestWeekly.title}`} className="group inline-flex min-h-11 items-center gap-2 px-lk-md sm:px-lk-lg py-lk-md text-sm sm:text-base rounded-full bg-primary text-primary-foreground font-bold shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all relative overflow-hidden whitespace-nowrap">
+                                <span className="relative z-10">最新号を読む</span>
+                                <time className="relative z-10 font-outfit text-xs font-semibold rounded-full bg-black/10 px-2 py-0.5" dateTime={latestWeekly.date}>{latestWeekly.date.slice(5).replace(/-/g, '.')}</time>
+                                <span className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                             </Link>
                         )}
-                        <Link href={`/tags/${encodeURIComponent('レビュー')}`} className="min-h-11 rounded-[10px] bg-secondary text-secondary-foreground border border-border p-3 hover:bg-secondary/80 transition-colors">
-                            <span className="block text-xs">Reviews</span>
-                            <span className="block text-sm font-bold">実機レビューを読む</span>
+                        <Link href={`/tags/${encodeURIComponent('レビュー')}`} className="inline-flex min-h-11 items-center px-lk-md sm:px-lk-lg py-lk-md text-sm sm:text-base rounded-full bg-secondary text-secondary-foreground font-bold border border-border/50 hover:bg-secondary/80 transition-all whitespace-nowrap">
+                            実機レビュー
                         </Link>
                     </div>
-                    <Link href="/reviews" className="inline-block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                        すべての記事 →
+                    <Link href="/reviews" className="text-primary font-bold hover:underline inline-flex items-center gap-1 group text-sm">
+                        すべての記事 <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </Link>
                 </div>
             </div>

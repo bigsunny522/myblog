@@ -67,7 +67,7 @@ body {
   inset: 0;
   z-index: 9999;
   overflow: hidden;
-  animation: zl-intro-hide 0s linear 0.95s forwards;
+  animation: zl-intro-hide 0s linear 1.35s forwards;
 }
 
 :root[data-intro-seen] .zl-intro {
@@ -81,15 +81,28 @@ body {
   align-items: center;
   justify-content: center;
   background-color: var(--background);
-  background-image: linear-gradient(#7BABFF08 1px, transparent 1px), linear-gradient(90deg, #7BABFF08 1px, transparent 1px);
+  background-image: linear-gradient(#7BABFF21 1px, transparent 1px), linear-gradient(90deg, #7BABFF21 1px, transparent 1px);
   background-size: 40px 40px;
-  animation: zl-intro-curtain-exit 0.4s cubic-bezier(0.7, 0, 0.3, 1) 0.55s forwards;
+  animation: zl-intro-curtain-exit 0.45s cubic-bezier(0.7, 0, 0.3, 1) 0.85s forwards;
 }
 
 .zl-intro-brand {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(12px, 3vw, 20px);
+}
+
+.zl-intro-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #7BABFF;
+  transform-origin: left;
+  animation: zl-intro-line-enter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
 }
 
 .zl-intro-logo,
@@ -101,17 +114,17 @@ body {
 }
 
 .zl-intro-logo {
-  width: 48px;
-  height: 48px;
+  width: clamp(56px, 14vw, 80px);
+  height: clamp(56px, 14vw, 80px);
   mask-image: url('/images/main/logo.svg');
-  animation: zl-intro-logo-enter 0.2s ease-out both;
+  animation: zl-intro-logo-enter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .zl-intro-wordmark {
-  width: 170px;
-  height: 40px;
+  width: calc(clamp(44px, 11vw, 64px) * 4.25);
+  height: clamp(44px, 11vw, 64px);
   mask-image: url('/images/main/wordmark.svg');
-  animation: zl-intro-wordmark-enter 0.15s ease-out 0.2s both;
+  animation: zl-intro-wordmark-enter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
 }
 
 .zl-intro-ribbon {
@@ -122,7 +135,7 @@ body {
   height: 100%;
   background: #7BABFF;
   transform: translateX(-50%) skewX(-14deg);
-  animation: zl-intro-ribbon-cross 0.4s cubic-bezier(0.7, 0, 0.3, 1) 0.55s both;
+  animation: zl-intro-ribbon-cross 0.45s cubic-bezier(0.7, 0, 0.3, 1) 0.85s both;
 }
 
 @keyframes zl-intro-logo-enter {
@@ -133,6 +146,11 @@ body {
 @keyframes zl-intro-wordmark-enter {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes zl-intro-line-enter {
+  from { transform: skewX(-14deg) scaleX(0); }
+  to { transform: skewX(-14deg) scaleX(1); }
 }
 
 @keyframes zl-intro-curtain-exit {
