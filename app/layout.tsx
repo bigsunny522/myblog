@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Outfit } from 'next/font/google';
-import localFont from 'next/font/local';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
-const keifont = localFont({ src: './fonts/keifont.ttf', variable: '--font-keifont' });
 
 import { getBaseUrl } from '@/lib/utils';
 
@@ -41,9 +39,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/images/main/logo.svg', type: 'image/svg+xml' },
-      { url: '/images/main/skyblue.png', type: 'image/png' },
+      { url: '/images/main/icon-48.png', type: 'image/png', sizes: '48x48' },
     ],
-    apple: '/images/main/skyblue.png',
+    apple: { url: '/images/main/apple-touch-icon.png', sizes: '180x180' },
     shortcut: '/images/main/logo.svg',
   },
 };
@@ -63,7 +61,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@300;400;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap" rel="stylesheet" />
         {/* Google AdSense */}
         <script
           async
@@ -71,7 +69,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className={`${outfit.variable} ${keifont.variable} antialiased min-h-screen flex flex-col font-line`} suppressHydrationWarning>
+      <body className={`${outfit.variable} antialiased min-h-screen flex flex-col font-line`} suppressHydrationWarning>
         <GoogleAnalytics />
         <GlobalUIController />
         <Header />

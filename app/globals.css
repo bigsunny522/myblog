@@ -48,7 +48,6 @@
   /* Update Inter to LINE Seed JP */
   --font-line: "LINE Seed JP_OTF", "LINE Seed JP_TTF", "LINE Seed JP", sans-serif; 
   --font-outfit: 'Outfit', sans-serif;
-  --font-keifont: var(--font-keifont);
 }
 
 body {
@@ -61,10 +60,6 @@ body {
 
 .font-outfit {
   font-family: 'Outfit', sans-serif;
-}
-
-.font-keifont {
-  font-family: var(--font-keifont);
 }
 
 /* LiftKit golden ratio component styles */

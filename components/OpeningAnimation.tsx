@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { useUIStore } from "@/lib/store/ui-store";
-import { BudouxText } from "./ui/BudouxText";
 
 // Module-level variable to track if animation has been shown in this page session (memory)
 let hasShownInSession = false;
@@ -148,20 +147,34 @@ export const OpeningAnimation = () => {
 
             {/* Content Container - Removed Boxy Border */}
             <div className="flex flex-col items-center gap-2 relative z-20">
-                <motion.h1 
+                <motion.div
                     /* Reduced text size slightly to ensure fit within the circle */
-                    className="text-[clamp(1.875rem,5vw,3.75rem)] font-bold font-keifont tracking-tight text-[#7BABFF] mb-4 leading-none"
+                    className="mb-4"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     style={{ textShadow: "0 0 20px rgba(123,171,255,0.5)" }} // Glow effect
                 >
-                    <BudouxText>ざっくらぼ</BudouxText>
-                </motion.h1>
+                    <div
+                        role="img"
+                        aria-label="ざっくらぼ"
+                        className="h-[clamp(1.875rem,5vw,3.75rem)] aspect-[4.25/1] bg-[#7BABFF]"
+                        style={{
+                            maskImage: 'url(/images/main/wordmark.svg)',
+                            maskSize: 'contain',
+                            maskPosition: 'center',
+                            maskRepeat: 'no-repeat',
+                            WebkitMaskImage: 'url(/images/main/wordmark.svg)',
+                            WebkitMaskSize: 'contain',
+                            WebkitMaskPosition: 'center',
+                            WebkitMaskRepeat: 'no-repeat'
+                        }}
+                    />
+                </motion.div>
 
                 {/* Loading Bar - Integrated into Circular Design */}
                 <div className="flex items-center gap-4">
-                    <span className="text-[10px] text-[#7BABFF] font-keifont tracking-widest">LOADING</span>
+                    <span className="text-[10px] text-[#7BABFF] font-outfit tracking-widest">LOADING</span>
                     <div className="relative w-32 h-[2px] bg-[#7BABFF]/20 rounded-none overflow-hidden">
                         <motion.div 
                             className="absolute top-0 left-0 h-full bg-[#7BABFF]"
@@ -171,7 +184,7 @@ export const OpeningAnimation = () => {
                         />
                     </div>
                     <motion.span 
-                        className="text-[10px] text-[#7BABFF] font-keifont tracking-widest"
+                        className="text-[10px] text-[#7BABFF] font-outfit tracking-widest"
                         initial={{ opacity: 0 }} 
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.5 }}

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { BudouxText } from './ui/BudouxText';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,9 +30,21 @@ export function Header() {
                }}
              />
           </div>
-          <span className="font-keifont text-[clamp(1.25rem,4vw,1.5rem)] font-bold text-primary tracking-tight hover:opacity-90 transition-opacity">
-            <BudouxText>ざっくらぼ</BudouxText>
-          </span>
+          <div
+            role="img"
+            aria-label="ざっくらぼ"
+            className="h-[clamp(1.25rem,4vw,1.5rem)] aspect-[4.25/1] bg-primary hover:opacity-90 transition-opacity"
+            style={{
+              maskImage: 'url(/images/main/wordmark.svg)',
+              maskSize: 'contain',
+              maskPosition: 'center',
+              maskRepeat: 'no-repeat',
+              WebkitMaskImage: 'url(/images/main/wordmark.svg)',
+              WebkitMaskSize: 'contain',
+              WebkitMaskPosition: 'center',
+              WebkitMaskRepeat: 'no-repeat'
+            }}
+          />
         </Link>
         
         {/* Desktop Navigation */}
