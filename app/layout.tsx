@@ -49,6 +49,7 @@ export const metadata: Metadata = {
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import BuyLinkTracker from '@/components/BuyLinkTracker';
 
 export default function RootLayout({
   children,
@@ -70,6 +71,7 @@ export default function RootLayout({
       </head>
       <body className={`${outfit.variable} antialiased min-h-screen flex flex-col font-line`} suppressHydrationWarning>
         <GoogleAnalytics />
+        <BuyLinkTracker />
         <Header />
         <main className="flex-1">
           {children}

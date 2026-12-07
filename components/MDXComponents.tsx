@@ -277,7 +277,8 @@ const BuyLink = ({ type, href, children }: { type: 'amazon' | 'rakuten' | 'offic
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={type === 'amazon' || type === 'rakuten' ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+      data-buy-link={type === 'amazon' || type === 'rakuten' ? type : 'official'}
       className={cn(
         'flex items-center justify-center px-4 py-3 border rounded-xl transition-all no-underline font-bold',
         styles[type] ?? styles.official

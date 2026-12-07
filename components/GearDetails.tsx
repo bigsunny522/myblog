@@ -76,6 +76,7 @@ export function GearDetails({ item }: GearDetailsProps) {
                   href={item.link_official}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-buy-link="official"
                   className="w-full md:flex-1 flex items-center justify-center gap-2 px-3 py-2 md:py-3 bg-card border border-border hover:border-primary/50 text-foreground rounded-xl transition-all hover:bg-primary/5 group md:min-w-[120px]"
                 >
                   <ExternalLink size={14} className="text-muted-foreground group-hover:text-primary transition-colors" />
@@ -86,7 +87,8 @@ export function GearDetails({ item }: GearDetailsProps) {
                 <a 
                   href={item.link_amazon}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener noreferrer"
+                  data-buy-link="amazon"
                   className="w-full md:flex-1 flex items-center justify-center gap-2 px-3 py-2 md:py-3 bg-[#FF9900]/10 border border-[#FF9900]/20 hover:border-[#FF9900]/50 text-[#FF9900] rounded-xl transition-all hover:bg-[#FF9900]/20 md:min-w-[100px]"
                 >
                   <ShoppingCart size={14} />
@@ -97,7 +99,8 @@ export function GearDetails({ item }: GearDetailsProps) {
                 <a 
                   href={item.link_rakuten}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener noreferrer"
+                  data-buy-link="rakuten"
                   className="w-full md:flex-1 flex items-center justify-center gap-2 px-3 py-2 md:py-3 bg-[#BF0000]/10 border border-[#BF0000]/20 hover:border-[#BF0000]/50 text-[#BF0000] rounded-xl transition-all hover:bg-[#BF0000]/20 md:min-w-[100px]"
                 >
                   <ShoppingCart size={14} />
