@@ -34,14 +34,19 @@ import { OpeningAnimation } from '@/components/OpeningAnimation';
 export default async function Home() {
   const posts = await getAllPosts();
   const gearItems = getAllGearItems();
-  const latestPosts = posts.slice(0, 3);
+  const weeklyTag = '週刊ガジェットニュース';
+  const weekly = posts.find(post => post.tags.includes(weeklyTag));
+  const latestWeekly = weekly
+    ? { slug: weekly.slug, title: weekly.title, date: weekly.date }
+    : null;
+  const latestPosts = posts.filter(post => !post.tags.includes(weeklyTag)).slice(0, 3);
   const recommendedPosts = posts.filter(post => post.recommended).slice(0, 3);
 
   return (
     <div className="flex flex-col min-h-screen">
       <OpeningAnimation />
       <div className="relative z-10">
-        <Hero />
+        <Hero latestWeekly={latestWeekly} />
       </div>
 
       {/* Article List Section: Use Brand Color (Blue) nuance for distinct background */}

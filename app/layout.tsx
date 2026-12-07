@@ -48,7 +48,6 @@ export const metadata: Metadata = {
 
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { GlobalUIController } from '@/components/GlobalUIController';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 export default function RootLayout({
@@ -71,7 +70,6 @@ export default function RootLayout({
       </head>
       <body className={`${outfit.variable} antialiased min-h-screen flex flex-col font-line`} suppressHydrationWarning>
         <GoogleAnalytics />
-        <GlobalUIController />
         <Header />
         <main className="flex-1">
           {children}

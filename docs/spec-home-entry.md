@@ -50,6 +50,7 @@
 - **サーバーで描いて、CSS のアニメーションだけで消す。** JS が動かなくても 1 秒以内に必ず消えること。`useState` / `useEffect` / `setTimeout` / framer-motion で表示を切り替えない。`'use client'` も要らない(サーバーコンポーネントにする)
 - **2 回目以降を出さない仕組み**: 演出の要素の直前に、同期実行のインラインスクリプトを置く。`sessionStorage` に `zl-intro-seen` があれば `document.documentElement.dataset.introSeen = '1'`、なければ `sessionStorage` に書く。CSS で `:root[data-intro-seen] .zl-intro { display: none; }`。`sessionStorage` が使えない(例外が出る)ときは毎回出してよいが、スクリプトは例外で止まらないよう `try/catch` で包む
   - 今の `sessionStorage` のキー `hasVisited` は使わない
+  - **初回も、演出が終わったあと(1000ms 後)に `data-intro-seen` を付ける。** インラインスクリプトはページを読み込んだときにしか動かないので、初回表示のあとサイト内のリンク(クライアント側の遷移)で別ページへ行ってトップに戻ると、属性がないまま演出の要素がもう一度描かれ、演出が再生される(2026-12-07 のレビューで確認)。インラインスクリプトの `else` 側で `sessionStorage` に書いたあと、`setTimeout(function(){ document.documentElement.dataset.introSeen = '1'; }, 1000)` を予約する。演出が消えるのは CSS だけで決まり、このタイマーは「戻ったときに出さない」ためだけに使う(JS が動かなくても演出は 1 秒で消える)
 - `@media (prefers-reduced-motion: reduce)` では演出を出さない(`display: none`)
 - 幕は `position: fixed; inset: 0; z-index: 9999`。ヘッダーより上に重なる
 - 演出の要素には `aria-hidden="true"` を付ける。見出し(`h1`〜`h6`)を使わない(トップの H1 は Hero の 1 つだけにする)
@@ -81,7 +82,7 @@
 - [ ] `npx tsc --noEmit` が通る
 - [ ] `npm run lint` で、変更・追加したファイルに新しい指摘がない(既存分と分けて報告する)
 - [ ] `grep -rn "GlobalUIController\|ui-store\|useUIStore" app components lib` が何も返さない
-- [ ] `grep -n "use client\|framer-motion\|useEffect\|setTimeout" components/OpeningAnimation.tsx` が何も返さない
+- [ ] `grep -n "use client\|framer-motion\|useEffect\|useState" components/OpeningAnimation.tsx` が何も返さない(`setTimeout` はインラインスクリプトの文字列の中にだけある)
 - [ ] 以下は Claude Code が `next build` / `next dev` で確認する
   - [ ] `out/index.html` の `<h1` が 1 つ
   - [ ] `out/index.html` に、最新の週刊号(現時点では `/blog/gadget-weekly-2026-12-05`)へのリンクと、レビューのタグページへのリンクがある

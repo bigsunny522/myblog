@@ -62,6 +62,111 @@ body {
   font-family: 'Outfit', sans-serif;
 }
 
+.zl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  animation: zl-intro-hide 0s linear 0.95s forwards;
+}
+
+:root[data-intro-seen] .zl-intro {
+  display: none;
+}
+
+.zl-intro-curtain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background);
+  background-image: linear-gradient(#7BABFF08 1px, transparent 1px), linear-gradient(90deg, #7BABFF08 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: zl-intro-curtain-exit 0.4s cubic-bezier(0.7, 0, 0.3, 1) 0.55s forwards;
+}
+
+.zl-intro-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zl-intro-logo,
+.zl-intro-wordmark {
+  background: #7BABFF;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.zl-intro-logo {
+  width: 48px;
+  height: 48px;
+  mask-image: url('/images/main/logo.svg');
+  animation: zl-intro-logo-enter 0.2s ease-out both;
+}
+
+.zl-intro-wordmark {
+  width: 170px;
+  height: 40px;
+  mask-image: url('/images/main/wordmark.svg');
+  animation: zl-intro-wordmark-enter 0.15s ease-out 0.2s both;
+}
+
+.zl-intro-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20vw;
+  height: 100%;
+  background: #7BABFF;
+  transform: translateX(-50%) skewX(-14deg);
+  animation: zl-intro-ribbon-cross 0.4s cubic-bezier(0.7, 0, 0.3, 1) 0.55s both;
+}
+
+@keyframes zl-intro-logo-enter {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zl-intro-wordmark-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes zl-intro-curtain-exit {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 120vw); }
+}
+
+@keyframes zl-intro-ribbon-cross {
+  from { transform: translateX(-50%) skewX(-14deg); }
+  to { transform: translateX(550%) skewX(-14deg); }
+}
+
+@keyframes zl-intro-hide {
+  to { visibility: hidden; pointer-events: none; }
+}
+
+.hero-heading-reveal {
+  animation: hero-heading-reveal 0.6s ease-out both;
+}
+
+.hero-heading-reveal-delayed {
+  animation-delay: 0.15s;
+}
+
+@keyframes hero-heading-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zl-intro { display: none; }
+  .hero-heading-reveal { animation: none; }
+}
+
 /* LiftKit golden ratio component styles */
 .lk-card {
   box-shadow: var(--shadow-sm);

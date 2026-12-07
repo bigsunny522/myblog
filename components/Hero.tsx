@@ -13,8 +13,11 @@ const backgroundSlides = [
   "/images/slideshow/slide4.jpg",
 ];
 
-export function Hero() {
+export function Hero({ latestWeekly }: {
+  latestWeekly: { slug: string; title: string; date: string } | null;
+}) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const weeklyDate = latestWeekly?.date.replace(/-/g, '.');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -24,87 +27,63 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden min-h-screen lg:min-h-[600px] flex flex-col lg:flex-row items-center max-w-screen-2xl mx-auto w-full">
+    <section className="relative overflow-hidden lg:min-h-[600px] flex flex-col lg:flex-row items-center max-w-screen-2xl mx-auto w-full">
       
       {/* Background Decor (Left Side only) */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px] -z-10 pointer-events-none opacity-50 -translate-x-1/2 -translate-y-1/2" />
       
       {/* Container for Text Content */}
-      <div className="w-full px-lk-lg lg:h-full relative z-10 flex flex-1 items-center py-lk-xl lg:py-0 order-2 lg:order-1">
-        <div className="w-full lg:w-[45%]">
+      <div className="w-full min-w-0 lg:min-w-auto px-lk-lg lg:h-full relative z-10 flex flex-1 items-center py-4 lg:py-0 order-2 lg:order-1">
+        <div className="w-full min-w-0 lg:min-w-auto lg:w-[45%]">
             
             {/* Left Column: Text */}
-            <div className="space-y-lk-xl max-w-2xl">
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={{
-                        hidden: { opacity: 0 },
-                        visible: {
-                            opacity: 1,
-                            transition: {
-                                staggerChildren: 0.05,
-                                delayChildren: 0.1
-                            }
-                        }
-                    }}
-                >
+            <div className="space-y-3 lg:space-y-lk-xl max-w-2xl">
+                <div>
                     <h1 className="text-[clamp(2.5rem,8vw,6rem)] font-bold font-outfit tracking-tighter text-foreground text-balance leading-none py-1">
                     {/* "Handwriting" Reveal Animation */}
-                        <motion.span
-                            className="inline-block relative overflow-hidden pb-1"
-                            initial={{ width: "0%" }}
-                            animate={{ width: "100%" }}
-                            transition={{ 
-                                duration: 1.2, 
-                                ease: "easeInOut",
-                                delay: 0.2
-                            }}
+                        <span
+                            className="hero-heading-reveal inline-block relative overflow-hidden pb-1"
                             style={{ whiteSpace: "nowrap" }}
                         >
                             Smart Tech,
-                        </motion.span>
+                        </span>
                     <br />
-                        <motion.span
-                            className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400 inline-block relative overflow-hidden pb-1"
-                            initial={{ width: "0%" }}
-                            animate={{ width: "100%" }}
-                            transition={{ 
-                                duration: 1.2, 
-                                ease: "easeInOut",
-                                delay: 0.8 // Overlap for smoother flow
-                            }}
+                        <span
+                            className="hero-heading-reveal hero-heading-reveal-delayed text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-400 inline-block relative overflow-hidden pb-1"
                             style={{ whiteSpace: "nowrap" }}
                         >
                             Richer Life.
-                        </motion.span>
+                        </span>
                     </h1>
-                </motion.div>
+                </div>
                 
-                <motion.p 
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+                <p
                     className="text-[clamp(0.9rem,3vw,1.25rem)] text-muted-foreground max-w-lg leading-relaxed text-pretty font-medium"
                 >
                     <BudouxText>スマートな技術で、人生をより豊かに。</BudouxText><br />
                     <BudouxText>最新デバイスの実機レビューと、生活を変えるデジタルの活用術をお届けします。</BudouxText>
-                </motion.p>
+                </p>
                 
-                <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-                    className="flex flex-nowrap gap-lk-sm sm:gap-lk-md justify-center lg:justify-start"
-                >
-                    <Link href="/reviews" className="group px-lk-lg py-lk-md bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all font-bold shadow-xl shadow-primary/20 relative overflow-hidden whitespace-nowrap text-sm sm:text-base">
-                        <span className="relative z-10">記事を読む</span>
-                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <div className="space-y-2">
+                    <div className="grid grid-cols-2 gap-2">
+                        {latestWeekly && (
+                            <Link href={`/blog/${latestWeekly.slug}`} className="min-h-11 rounded-[10px] bg-primary text-primary-foreground p-3 hover:bg-primary/90 transition-colors">
+                                <span className="block text-xs">最新号</span>
+                                <span className="block text-sm font-bold">{latestWeekly.title}</span>
+                                {weeklyDate && !latestWeekly.title.includes(weeklyDate) && (
+                                    <time className="block text-xs" dateTime={latestWeekly.date}>{weeklyDate}</time>
+                                )}
+                            </Link>
+                        )}
+                        <Link href={`/tags/${encodeURIComponent('レビュー')}`} className="min-h-11 rounded-[10px] bg-secondary text-secondary-foreground border border-border p-3 hover:bg-secondary/80 transition-colors">
+                            <span className="block text-xs">Reviews</span>
+                            <span className="block text-sm font-bold">実機レビューを読む</span>
+                        </Link>
+                    </div>
+                    <Link href="/reviews" className="inline-block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                        すべての記事 →
                     </Link>
-                    <Link href="/about" className="px-lk-lg py-lk-md bg-secondary text-secondary-foreground rounded-full hover:bg-secondary/80 transition-all font-bold border border-border/50 whitespace-nowrap text-sm sm:text-base">
-                        サイトについて
-                    </Link>
-                </motion.div>
+                </div>
             </div>
 
             {/* Right Column: Empty here because image is absolute */}
@@ -112,8 +91,8 @@ export function Hero() {
       </div>
 
       {/* Full Height/Width Slideshow (Right Side) */}
-      <div className="relative w-full h-[50vh] min-h-[300px] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%] lg:h-full z-0 order-1 lg:order-2">
-            <AnimatePresence mode="popLayout">
+      <div className="relative w-full h-[32vh] min-h-[200px] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%] lg:h-full z-0 order-1 lg:order-2">
+            <AnimatePresence initial={false} mode="popLayout">
             <motion.div
                 key={currentSlide}
                 initial={{ opacity: 0 }}
