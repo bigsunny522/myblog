@@ -5,21 +5,15 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { useUIStore } from '@/lib/store/ui-store';
-import { cn } from '@/lib/utils';
 import { BudouxText } from './ui/BudouxText';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isHeaderVisible = useUIStore((state) => state.isHeaderVisible);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className={cn(
-      "sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-opacity duration-700",
-      !isHeaderVisible && "opacity-0 pointer-events-none"
-    )}>
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-opacity duration-700">
       <div className="container mx-auto flex h-16 items-center justify-between px-lk-lg">
         <Link href="/" className="flex items-center group">
           <div className="relative w-[21px] h-[21px] md:w-[25px] md:h-[25px] mr-2 flex-shrink-0">
