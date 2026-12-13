@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 
 # /publish
 
-非公開(`published: false`)で書いている `content/posts/<slug>.mdx` を公開する。**公開 = `published: true` にすること**(下書きフォルダ `content/drafts/` は 2026-11-14 に廃止)。**マージは行わない** — PR作成までがこのスキルの範囲(main へのマージは明示的な指示があった時のみ、という AGENTS.md の Git ワークフローに従う)。
+非公開(`published: false`)で書いている `content/posts/<slug>.mdx` を公開する。**公開 = `published: true` にすること**(下書きフォルダ `content/drafts/` は 2026-11-14 に廃止)。**PR を作ってマージし、本番に公開するところまでがこのスキルの範囲**(2026-12-13 にオーナーの指示で変更。`/publish` の実行そのものがマージの指示にあたる)。
 
 引数でスラッグを指定する(例: `/publish satray-mobilebattery-review`)。指定がなければ現在のブランチ名(`post/<slug>`)から推測するか、`content/posts/` で `published: false` の記事を一覧してユーザーに選んでもらう(`grep -l '^published: false' content/posts/*.mdx`)。
 
@@ -76,11 +76,20 @@ git commit -m "publish: <slug>"
 
 `public/sitemap.xml` は `next build` の静的エクスポート成果物であり `out/` 配下のみに出るため、リポジトリ管理下の `public/` 側に変更がなければ `git add` の対象から外してよい(実際に差分が出たファイルだけをコミットする)。
 
-### 10. プッシュしてPRを作成する
+### 10. プッシュしてPRを作成し、マージする
 
 ```bash
 git push -u origin post/<slug>
 gh pr create --base main --head post/<slug> --title "<記事タイトル>" --body "..."
 ```
 
-PR作成後、URLをユーザーに伝えて終了する。**マージは行わない。** ユーザーが内容を確認してから別途マージを指示する。
+PR のチェック(`validate` と `Cloudflare Pages`)が通るのを待ってから、マージする:
+
+```bash
+gh pr checks <PR番号> --watch
+gh pr merge <PR番号> --merge
+```
+
+チェックが失敗したら、マージせずに原因を直して push し直す。直せないときは止めてユーザーに聞く。
+
+マージ後、本番の `https://xyzack271.com/blog/<slug>/` が開けることを確かめる(Cloudflare Pages の本番デプロイに数分かかる)。最終報告には PR の URL と本番の URL を書く。
