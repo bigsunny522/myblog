@@ -14,16 +14,19 @@ interface TagPageProps {
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const { tag } = await params;
   const decodedTag = decodeURIComponent(tag);
-  
+  const posts = await getAllPosts();
+  const count = posts.filter((post) => post.tags?.includes(decodedTag)).length;
+  const description = `「${decodedTag}」タグの記事一覧(${count}件)。ざっくらぼで公開しているガジェットのレビューやニュースを新しい順に紹介しています。`;
+
   const siteImage = `${getBaseUrl()}/images/main/skyblue.png`;
 
   return {
     title: `#${decodedTag} の記事`,
-    description: `「${decodedTag}」に関する記事の一覧です。`,
+    description,
     alternates: { canonical: `/tags/${tag}` },
     openGraph: {
       title: `#${decodedTag} の記事 | ざっくらぼ`,
-      description: `「${decodedTag}」に関する記事の一覧です。`,
+      description,
       url: `/tags/${tag}`,
       siteName: 'ざっくらぼ',
       type: 'website',
@@ -32,7 +35,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     twitter: {
       card: 'summary_large_image',
       title: `#${decodedTag} の記事 | ざっくらぼ`,
-      description: `「${decodedTag}」に関する記事の一覧です。`,
+      description,
       images: [siteImage],
     },
   };
