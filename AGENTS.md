@@ -163,7 +163,7 @@ published: true       # 省略時は true 扱い
 - **記事化**: 下書きを記事にするときは、最初から `content/posts/<slug>.mdx` に `published: false` で置く。非公開の記事は一覧・sitemap に出ず、URL 直アクセスでだけ表示される(noindex・上部に非公開バナー)。デザインと文章は `npm run dev` のローカルサーバー(`http://localhost:3000/blog/<slug>`)で確認しながら仕上げる。**公開 = `published: true` にすること**
 - `/new-post`: ネタ・ノート選定 → `post/<slug>` ブランチ作成 → テンプレートから `content/posts/` に非公開の雛形生成 → 画像フォルダ作成
 - `/gadget-weekly`: 連載「週刊ガジェットニュース」の1号を作る。下書きのノートからネタ選定 → 裏取り・X の投稿の埋め込み → 記事化(非公開)→ カバー画像と X 投稿用画像(縦横)まで。公開は `/publish`
-- `/publish`: frontmatter 更新(date / `published: true`)→ `proofreader` で校正 → ローカルで最終確認 → `npm run check:posts` → `npm run build` で WEBP キャッシュ生成 → コミット → PR 作成(マージはしない)
+- `/publish`: frontmatter 更新(date / `published: true`)→ `proofreader` で校正 → ローカルで最終確認 → `npm run check:posts` → `npm run build` で WEBP キャッシュ生成 → コミット → PR 作成 → チェックが通ったらマージ(本番公開まで)
 - `proofreader`: 読み取り専用。誤字脱字・文章表現のNGパターンを校正する。`/publish` から呼ばれる
 - `fact-checker`: Web 検索可。レビュー記事のスペック・価格を公式ソースと突き合わせる。PR提供品レビューで随時使う
 
@@ -185,7 +185,7 @@ published: true       # 省略時は true 扱い
 
 - **必ずブランチで作業する** — 記事や機能ごとに新しいブランチを作る。`main` に直接コミットしない
 - **ブランチ命名**: 記事は `post/<slug>`(例: `post/minecraft-fabric-mod-guide`)、機能は `feat/<name>`、修正は `fix/<name>`
-- **main への push は明示的な指示があった時のみ** — フィーチャーブランチへのコミット・push は自由
+- **main への push は明示的な指示があった時のみ**(`/publish` の PR のマージは、`/publish` の実行が指示にあたる) — フィーチャーブランチへのコミット・push は自由
 
 ## 規約
 
