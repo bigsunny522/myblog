@@ -6,14 +6,15 @@ import { FilteredBlogList, type TagGroup } from '@/components/FilteredBlogList';
 import taxonomy from '@/content/data/taxonomy.json';
 
 const siteImage = `${getBaseUrl()}/images/main/skyblue.png`;
+const description = 'ざっくらぼの記事一覧。イヤホン・充電器・モニターなどのガジェットレビュー、週刊ガジェットニュース、イベントレポートを新しい順に掲載しています。';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/reviews' },
   title: '記事一覧',
-  description: '最新のガジェットレビューとニュース一覧',
+  description,
   openGraph: {
     title: '記事一覧 | ざっくらぼ',
-    description: '最新のガジェットレビューとニュース一覧',
+    description,
     url: '/reviews',
     siteName: 'ざっくらぼ',
     type: 'website',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '記事一覧 | ざっくらぼ',
-    description: '最新のガジェットレビューとニュース一覧',
+    description,
     images: [siteImage],
   },
 };

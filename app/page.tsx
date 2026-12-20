@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getBaseUrl } from '@/lib/utils';
+import { LOGO_PATH, SAME_AS, SITE_NAME } from '@/lib/site';
 
 const siteImage = `${getBaseUrl()}/images/main/skyblue.png`;
 
@@ -36,9 +37,29 @@ export default async function Home() {
   const gearItems = getAllGearItems();
   const latestPosts = posts.slice(0, 3);
   const recommendedPosts = posts.filter(post => post.recommended).slice(0, 3);
+  const baseUrl = getBaseUrl();
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: baseUrl,
+    inLanguage: 'ja-JP',
+    publisher: { '@id': `${baseUrl}/#organization` },
+  };
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${baseUrl}/#organization`,
+    name: SITE_NAME,
+    url: baseUrl,
+    logo: `${baseUrl}${LOGO_PATH}`,
+    sameAs: SAME_AS,
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       <OpeningAnimation />
       <div className="relative z-10">
         <Hero />
