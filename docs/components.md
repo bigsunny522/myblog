@@ -132,7 +132,7 @@ mp4 動画埋め込み。`controls playsInline` のみで autoplay/loop はし�
 <XPost id="2121136201092796889" caption="Keychron Japan 公式の告知" />
 ```
 
-投稿はビルド時に取得され、静的 HTML になる。削除済みの投稿は「見つかりません」と表示される。
+投稿はビルド時に取得され、静的 HTML になる。取得に失敗した場合はブラウザで X 公式の埋め込みを表示する。埋め込みを読み込めない場合は X へのリンクが残る。
 
 ### `<CheckList type="good"|"bad">` / `<CheckItem>`
 
