@@ -11,7 +11,7 @@ export const XPost = ({ id, caption }: { id: string; caption?: string }) => {
   return (
     <figure className="my-8 flex min-w-0 flex-col items-center">
       <div className="w-full max-w-[550px]">
-        <Tweet id={id} />
+        <Tweet id={id} onError={(err) => { console.warn(`XPost: failed to load ${id}: ${String(err?.message ?? err)}`); return undefined; }} />
       </div>
       {caption && (
         <figcaption className="text-center text-xs text-muted-foreground mt-2 px-1 leading-snug">{caption}</figcaption>
