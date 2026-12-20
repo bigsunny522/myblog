@@ -77,7 +77,7 @@ mkdir -p public/images/posts/gadget-weekly-YYYY-MM-DD
 - 購入先リンク(`<BuyLinks title="製品名">`)は、発売済み・予約受付中・先行販売中の製品に付ける。基準は Amazon・楽天・公式ストア(Makuake・キャリアなど公式の販売先を含む)。見つからない販売先は載せない
   - Amazon は `https://www.amazon.co.jp/dp/<ASIN>?tag=xyzack2710d-22`(既存記事と同じアソシエイトタグ)。ASIN はメーカーの発表や検索で確かめ、別モデル・海外版(英語配列など)と取り違えない
   - 楽天は、オーナーのブラウザ(Claude in Chrome)で楽天アフィリエイトの「URLを入力してリンクを作成」に商品ページの URL を入れて作る。店ごとに ID が変わるので、既存リンクの ID を使い回さない。定価より大きく高い転売の出品や、サイズ違いなど特定の型にしか合わない出品は載せない
-  - Claude in Chrome では amazon.co.jp を開けない。ASIN は Web 検索で探す
+  - Claude in Chrome では amazon.co.jp を開けず、Web 検索でも新製品の ASIN は見つかりにくい。`curl`(ブラウザの User-Agent と `Accept-Language: ja-JP` を付ける)で `https://www.amazon.co.jp/s?k=<製品名>` を取得し、結果の `data-asin` と商品名から探す。候補は `/dp/<ASIN>` のページで商品名・価格・販売元を確かめる(Amazon Global Store の海外版は載せない)
 - タグは `content/data/taxonomy.json` にある値だけを使う(ジャンル + `ニュース` + `週刊ガジェットニュース`)
 - 太字を閉じ括弧で終わらせない。`()` の補足を1文に2つ以上入れない(`docs/writing-guide.md`)
 
