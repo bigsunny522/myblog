@@ -8,64 +8,81 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://xyzack271.com').replace(/\/$/, '');
 const postsDir = path.join(__dirname, '../content/posts');
 const outDir = path.join(__dirname, '../out');
 
-// Extract date from MDX frontmatter with a simple regex (no extra dependencies)
-function getPostDate(filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  const match = content.match(/^date:\s*['"]?(\d{4}-\d{2}-\d{2})['"]?/m);
-  return match ? match[1] : new Date().toISOString().split('T')[0];
+function normalizeDate(value) {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return typeof value === 'string' ? value : undefined;
 }
 
-function getPublished(filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  const match = content.match(/^published:\s*(false)/m);
-  return !match; // published unless explicitly false
+function escapeXml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;',
+  })[char]);
 }
 
-function getMdxSlugs() {
+function getPosts() {
   if (!fs.existsSync(postsDir)) return [];
   return fs.readdirSync(postsDir)
     .filter((f) => f.endsWith('.mdx'))
-    .filter((f) => getPublished(path.join(postsDir, f)))
-    .map((f) => f.replace(/\.mdx$/, ''));
+    .map((file) => {
+      const { data } = matter(fs.readFileSync(path.join(postsDir, file), 'utf8'));
+      return {
+        slug: file.replace(/\.mdx$/, ''),
+        published: data.published,
+        listed: data.listed,
+        tags: (data.tags || []).filter(Boolean),
+        lastmod: normalizeDate(data.updated) ?? normalizeDate(data.date),
+      };
+    })
+    .filter((post) => post.published !== false);
 }
 
-const today = new Date().toISOString().split('T')[0];
+const posts = getPosts();
+const listedPosts = posts.filter((post) => post.listed !== false);
+const latestDate = listedPosts.map((post) => post.lastmod).filter(Boolean).sort().at(-1);
+const tagDates = new Map();
+for (const post of listedPosts) {
+  for (const tag of post.tags) {
+    const current = tagDates.get(tag);
+    if (!tagDates.has(tag) || (post.lastmod && (!current || post.lastmod > current))) {
+      tagDates.set(tag, post.lastmod);
+    }
+  }
+}
 
 const staticPages = [
-  { url: '', priority: '1.0', changefreq: 'daily', lastmod: today },
-  { url: '/reviews', priority: '0.8', changefreq: 'weekly', lastmod: today },
-  { url: '/gear', priority: '0.7', changefreq: 'monthly', lastmod: today },
-  { url: '/about', priority: '0.5', changefreq: 'monthly', lastmod: today },
-  { url: '/contact', priority: '0.3', changefreq: 'yearly', lastmod: today },
-  { url: '/privacy-policy', priority: '0.3', changefreq: 'yearly', lastmod: today },
+  { url: '', priority: '1.0', changefreq: 'daily', lastmod: latestDate },
+  { url: '/reviews', priority: '0.8', changefreq: 'weekly', lastmod: latestDate },
+  { url: '/gear', priority: '0.7', changefreq: 'monthly' },
+  { url: '/about', priority: '0.5', changefreq: 'monthly' },
+  { url: '/contact', priority: '0.3', changefreq: 'yearly' },
+  { url: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
 ];
 
-const slugs = getMdxSlugs();
+function urlEntry(url, lastmod, changefreq, priority) {
+  return `  <url>
+    <loc>${escapeXml(url)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+}
 
 const urlEntries = [
-  ...staticPages.map(
-    (p) => `  <url>
-    <loc>${baseUrl}${p.url}</loc>
-    <lastmod>${p.lastmod}</lastmod>
-    <changefreq>${p.changefreq}</changefreq>
-    <priority>${p.priority}</priority>
-  </url>`
+  ...staticPages.map((page) => urlEntry(`${baseUrl}${page.url}`, page.lastmod, page.changefreq, page.priority)),
+  ...posts.map((post) => urlEntry(`${baseUrl}/blog/${post.slug}`, post.lastmod, 'monthly', '0.7')),
+  ...Array.from(tagDates, ([tag, lastmod]) =>
+    urlEntry(`${baseUrl}/tags/${encodeURIComponent(tag)}`, lastmod, 'weekly', '0.5')
   ),
-  ...slugs.map((slug) => {
-    const date = getPostDate(path.join(postsDir, `${slug}.mdx`));
-    return `  <url>
-    <loc>${baseUrl}/blog/${slug}</loc>
-    <lastmod>${date}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`;
-  }),
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -79,7 +96,7 @@ if (!fs.existsSync(outDir)) {
 }
 
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), xml, 'utf8');
-console.log(`✓ sitemap.xml generated: ${staticPages.length} static + ${slugs.length} posts = ${urlEntries.length} URLs`);
+console.log(`✓ sitemap.xml generated: ${staticPages.length} static + ${posts.length} posts + ${tagDates.size} tags = ${urlEntries.length} URLs`);
 
 // robots.txt を out/ へ動的生成（サイトマップ URL を正しいドメインで書き出す）
 const robotsTxt = `User-agent: *

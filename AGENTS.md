@@ -118,6 +118,7 @@ title: ""
 subtitle: ""          # 任意
 excerpt: ""           # 一覧・OG メタ・JSON-LD の説明文に使用
 date: "YYYY-MM-DD"
+updated: "YYYY-MM-DD" # 任意: 公開後に内容を直した日。JSON-LD の dateModified・article:modified_time・sitemap の lastmod に使う
 category: ""
 tags: []
 coverImage: "/images/posts/<slug>/cover.jpg"

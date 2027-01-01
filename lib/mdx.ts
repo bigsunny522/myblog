@@ -10,6 +10,7 @@ export interface BlogPost {
   subtitle?: string;
   excerpt: string;
   date: string;
+  updated?: string;
   category: string;
   tags: string[];
   coverImage: string;
@@ -27,6 +28,11 @@ function getMdxPostSlugs(): string[] {
   return fs.readdirSync(postsDirectory);
 }
 
+function normalizeDate(value: unknown): string | undefined {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return typeof value === 'string' ? value : undefined;
+}
+
 function getMdxPostBySlug(slug: string): BlogPost | undefined {
   const realSlug = slug.replace(/\.mdx$/, '');
   const fullPath = path.join(postsDirectory, `${realSlug}.mdx`);
@@ -42,6 +48,7 @@ function getMdxPostBySlug(slug: string): BlogPost | undefined {
     subtitle: data.subtitle,
     excerpt: data.excerpt,
     date: data.date,
+    updated: normalizeDate(data.updated),
     category: data.category,
     tags: Array.from(new Set((data.tags || []).filter(Boolean))),
     coverImage: data.coverImage,
